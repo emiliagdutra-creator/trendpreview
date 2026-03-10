@@ -12,22 +12,65 @@ st.set_page_config(
 # Carregar base de dados
 df = pd.read_csv("database_vestidos_hering.csv")
 
-# Título
-st.title("📊 Trend Preview")
-st.caption("Plataforma de inteligência preditiva para pequenos e médios varejistas de moda")
+# ---------------------------------------------------
+# CABEÇALHO DA PLATAFORMA
+# ---------------------------------------------------
 
 st.markdown("""
-### Como funciona
+# 📊 Trend Preview  
+### Inteligência de tendências para varejo de moda
 
-A plataforma analisa produtos disponíveis no mercado e identifica padrões de estilo,
-ocasião e tendências emergentes.
+Plataforma de análise de mercado que identifica **tendências emergentes, saturação de estilos e oportunidades de coleção** para pequenos e médios varejistas de moda.
+""")
+
+st.markdown("---")
+
+# ---------------------------------------------------
+# COMO FUNCIONA
+# ---------------------------------------------------
+
+st.header("Como funciona")
+
+st.markdown("""
+A plataforma analisa produtos disponíveis no mercado e identifica **padrões de estilo, ocasião e tendências emergentes**.
 
 Isso ajuda varejistas de moda a:
 
-- identificar tendências antes de saturarem
-- reduzir risco de estoque parado
+- identificar tendências antes de saturarem  
+- reduzir risco de estoque parado  
 - tomar decisões de compra baseadas em dados
 """)
+
+# ---------------------------------------------------
+# BENEFÍCIOS DA PLATAFORMA
+# ---------------------------------------------------
+
+st.markdown("### 🚀 O que você pode descobrir com o Trend Preview")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.markdown("""
+**📈 Tendências emergentes**
+
+Identifique estilos que estão começando a aparecer no mercado antes de se tornarem saturados.
+""")
+
+with col2:
+    st.markdown("""
+**⚠ Saturação de mercado**
+
+Descubra quais tendências já estão dominando o mercado e podem gerar estoque parado.
+""")
+
+with col3:
+    st.markdown("""
+**🛍 Planejamento de coleção**
+
+Simule compras e veja a distribuição ideal de produtos para sua coleção.
+""")
+
+st.markdown("---")
 
 # Métricas principais
 col1, col2, col3 = st.columns(3)
@@ -312,3 +355,4 @@ colunas_disponiveis = [
 ]
 
 st.dataframe(df_filtrado[colunas_disponiveis], use_container_width=True)
+
